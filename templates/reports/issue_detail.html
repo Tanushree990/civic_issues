@@ -1,0 +1,210 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ issue.title }} - CivicIssueReporter{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-md-8">
+        <!-- Issue Details -->
+        <div class="card">
+            <div class="card-header d-flex justify-content-between align-items-center">
+                <h4 class="mb-0">{{ issue.title }}</h4>
+                <div>
+                    {% if issue.verified %}
+                    <span class="badge bg-success me-1">
+                        <i class="fas fa-check-circle"></i> Verified
+                    </span>
+                    {% endif %}
+                    <span class="badge issue-status-{{ issue.status }} me-1">
+                        {{ issue.get_status_display }}
+                    </span>
+                    <span class="badge priority-{{ issue.priority }}">
+                        {{ issue.get_priority_display }}
+                    </span>
+                </div>
+            </div>
+            <div class="card-body">
+                <div class="row mb-4">
+                    <div class="col-md-6">
+                        <strong><i class="fas fa-folder"></i> Category:</strong> {{ issue.category.name }}<br>
+                        <strong><i class="fas fa-building"></i> Department:</strong> 
+                        {{ issue.auto_routed_department|default:"Not assigned" }}<br>
+                        <strong><i class="fas fa-user"></i> Reporter:</strong> {{ issue.reporter.username }}
+                    </div>
+                    <div class="col-md-6">
+                        <strong><i class="fas fa-calendar-plus"></i> Created:</strong> {{ issue.created_at|date:"M d, Y H:i" }}<br>
+                        <strong><i class="fas fa-calendar-check"></i> Updated:</strong> {{ issue.updated_at|date:"M d, Y H:i" }}<br>
+                        {% if issue.resolved_at %}
+                        <strong><i class="fas fa-flag-checkered"></i> Resolved:</strong> {{ issue.resolved_at|date:"M d, Y H:i" }}
+                        {% endif %}
+                    </div>
+                </div>
+
+                <h5><i class="fas fa-align-left"></i> Description</h5>
+                <div class="border rounded p-3 mb-4 bg-light">
+                    {{ issue.description|linebreaks }}
+                </div>
+
+                {% if issue.photo %}
+                <h5><i class="fas fa-camera"></i> Photo</h5>
+                <div class="text-center mb-4">
+                    <img src="{{ issue.photo.url }}" alt="Issue photo" class="img-fluid rounded shadow" style="max-height: 400px;">
+                </div>
+                {% endif %}
+
+                {% if issue.address %}
+                <h5><i class="fas fa-map-marker-alt"></i> Location</h5>
+                <p><i class="fas fa-map-marker-alt text-danger"></i> {{ issue.address }}</p>
+                {% endif %}
+            </div>
+        </div>
+
+        <!-- Updates -->
+        <div class="card mt-4">
+            <div class="card-header">
+                <h5 class="mb-0"><i class="fas fa-history"></i> Updates & Comments</h5>
+            </div>
+            <div class="card-body">
+                {% for update in issue.updates.all %}
+                <div class="border-start border-4 border-primary ps-3 mb-4">
+                    <div class="d-flex justify-content-between align-items-start">
+                        <div>
+                            <strong class="d-block">{{ update.author.username }}</strong>
+                            <small class="text-muted">{{ update.created_at|date:"M d, Y H:i" }}</small>
+                        </div>
+                        {% if update.status_change %}
+                        <span class="badge issue-status-{{ update.status_change }}">
+                            {{ update.get_status_change_display }}
+                        </span>
+                        {% endif %}
+                    </div>
+                    <p class="mt-2 mb-1">{{ update.comment|linebreaks }}</p>
+                </div>
+                {% empty %}
+                <div class="text-center py-4">
+                    <i class="fas fa-comments fa-2x text-muted mb-2"></i>
+                    <p class="text-muted">No updates yet.</p>
+                </div>
+                {% endfor %}
+
+                <!-- Update Form -->
+                {% if user.is_authenticated and user.user_type in 'staff,admin' %}
+                <hr>
+                <h6>Add Update</h6>
+                <form method="post" action="{% url 'update_issue' issue.id %}">
+                    {% csrf_token %}
+                    <div class="mb-3">
+                        <textarea name="comment" class="form-control" rows="3" 
+                                  placeholder="Add an update or comment..." required></textarea>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-6">
+                            <select name="status_change" class="form-select">
+                                <option value="">No status change</option>
+                                {% for status_value, status_label in issue.STATUS_CHOICES %}
+                                <option value="{{ status_value }}" {% if issue.status == status_value %}selected{% endif %}>
+                                    Change to: {{ status_label }}
+                                </option>
+                                {% endfor %}
+                            </select>
+                        </div>
+                        <div class="col-md-6">
+                            <button type="submit" class="btn btn-primary w-100">
+                                <i class="fas fa-paper-plane"></i> Add Update
+                            </button>
+                        </div>
+                    </div>
+                </form>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-4">
+        <!-- Actions Sidebar -->
+        {% if user.user_type in 'staff,admin' or user == issue.reporter %}
+        <div class="card">
+            <div class="card-header">
+                <h5 class="mb-0"><i class="fas fa-cogs"></i> Actions</h5>
+            </div>
+            <div class="card-body">
+                {% if user.user_type in 'staff,admin' %}
+                <div class="d-grid gap-2">
+                    {% if issue.status != 'in_progress' %}
+                    <a href="{% url 'update_issue' issue.id %}?status=in_progress" class="btn btn-warning">
+                        <i class="fas fa-play-circle"></i> Mark In Progress
+                    </a>
+                    {% endif %}
+                    {% if issue.status != 'resolved' %}
+                    <a href="{% url 'update_issue' issue.id %}?status=resolved" class="btn btn-success">
+                        <i class="fas fa-check-circle"></i> Mark Resolved
+                    </a>
+                    {% endif %}
+                    <a href="{% url 'admin:reports_issuereport_change' issue.id %}" class="btn btn-outline-secondary">
+                        <i class="fas fa-edit"></i> Admin Edit
+                    </a>
+                </div>
+                {% endif %}
+
+                {% if user == issue.reporter %}
+                <div class="mt-3 p-3 bg-light rounded">
+                    <h6>Your Issue</h6>
+                    <p class="small text-muted mb-0">
+                        You reported this issue on {{ issue.created_at|date:"M d, Y" }}.
+                        {% if issue.is_overdue %}
+                        <span class="text-danger">This issue is overdue!</span>
+                        {% endif %}
+                    </p>
+                </div>
+                {% endif %}
+            </div>
+        </div>
+        {% endif %}
+
+        <!-- Issue Statistics -->
+        <div class="card mt-4">
+            <div class="card-header">
+                <h5 class="mb-0"><i class="fas fa-chart-bar"></i> Issue Info</h5>
+            </div>
+            <div class="card-body">
+                <div class="row text-center">
+                    <div class="col-6">
+                        <h4 class="text-primary">{{ issue.updates.count }}</h4>
+                        <small class="text-muted">Updates</small>
+                    </div>
+                    <div class="col-6">
+                        <h4 class="text-warning">{{ issue.days_open }}</h4>
+                        <small class="text-muted">Days Open</small>
+                    </div>
+                </div>
+                <hr>
+                <div class="row text-center">
+                    <div class="col-6">
+                        <h5 class="text-success">{{ issue.upvotes }}</h5>
+                        <small class="text-muted">Upvotes</small>
+                    </div>
+                    <div class="col-6">
+                        <h5 class="text-danger">{{ issue.downvotes }}</h5>
+                        <small class="text-muted">Downvotes</small>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Related Issues -->
+        {% if issue.duplicate_of %}
+        <div class="card mt-4 border-warning">
+            <div class="card-header bg-warning text-dark">
+                <h6 class="mb-0"><i class="fas fa-copy"></i> Duplicate Issue</h6>
+            </div>
+            <div class="card-body">
+                <p class="small">This issue is marked as a duplicate of:</p>
+                <a href="{% url 'issue_detail' issue.duplicate_of.id %}" class="text-decoration-none">
+                    {{ issue.duplicate_of.title }}
+                </a>
+            </div>
+        </div>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

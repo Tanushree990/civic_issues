@@ -1,0 +1,201 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Issue Map - CivicIssueReporter{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.7.1/dist/leaflet.css" />
+<style>
+    #map {
+        height: 600px;
+        width: 100%;
+        border-radius: 8px;
+    }
+    .map-legend {
+        background: white;
+        padding: 10px;
+        border-radius: 5px;
+        box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    }
+    .legend-item {
+        display: flex;
+        align-items: center;
+        margin-bottom: 5px;
+    }
+    .legend-color {
+        width: 20px;
+        height: 20px;
+        border-radius: 50%;
+        margin-right: 8px;
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-12">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h1><i class="fas fa-map-marked-alt"></i> Live Issue Map</h1>
+            <div>
+                <a href="{% url 'issue_list' %}" class="btn btn-outline-secondary me-2">
+                    <i class="fas fa-list"></i> List View
+                </a>
+                <a href="{% url 'report_issue' %}" class="btn btn-primary">
+                    <i class="fas fa-plus-circle"></i> Report Issue
+                </a>
+            </div>
+        </div>
+        <p class="text-muted mb-4">Real-time visualization of reported civic issues in your area. Click on markers for details.</p>
+        
+        <div class="card">
+            <div class="card-body p-0">
+                <div id="map"></div>
+            </div>
+        </div>
+        
+        <!-- Legend -->
+        <div class="row mt-3">
+            <div class="col-md-8">
+                <div class="map-legend">
+                    <h6 class="mb-3">Map Legend</h6>
+                    <div class="row">
+                        <div class="col-md-3">
+                            <div class="legend-item">
+                                <div class="legend-color" style="background-color: #dc3545;"></div>
+                                <span>Urgent/High Priority</span>
+                            </div>
+                        </div>
+                        <div class="col-md-3">
+                            <div class="legend-item">
+                                <div class="legend-color" style="background-color: #fd7e14;"></div>
+                                <span>Medium Priority</span>
+                            </div>
+                        </div>
+                        <div class="col-md-3">
+                            <div class="legend-item">
+                                <div class="legend-color" style="background-color: #ffc107;"></div>
+                                <span>Low Priority</span>
+                            </div>
+                        </div>
+                        <div class="col-md-3">
+                            <div class="legend-item">
+                                <div class="legend-color" style="background-color: #198754;"></div>
+                                <span>Resolved</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4 text-end">
+                <div class="text-muted">
+                    <small><i class="fas fa-info-circle"></i> {{ issues_json|length }} issues displayed</small>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script src="https://unpkg.com/leaflet@1.7.1/dist/leaflet.js"></script>
+<script>
+    var issues = {{ issues_json|safe }};
+    
+    // Initialize map - default to New York coordinates
+    var map = L.map('map').setView([40.7128, -74.0060], 12);
+    
+    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+        attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
+    }).addTo(map);
+    
+    // Add markers for each issue
+    var markers = [];
+    issues.forEach(function(issue) {
+        if (issue.lat && issue.lng) {
+            var color = '#0dcaf0'; // default blue
+            var iconSize = [25, 25];
+            
+            // Set color based on priority and status
+            if (issue.status === 'resolved') {
+                color = '#198754'; // green for resolved
+            } else if (issue.priority === 'urgent' || issue.priority === 'high') {
+                color = '#dc3545'; // red for urgent/high
+                iconSize = [30, 30];
+            } else if (issue.priority === 'medium') {
+                color = '#fd7e14'; // orange for medium
+            } else if (issue.priority === 'low') {
+                color = '#ffc107'; // yellow for low
+            }
+            
+            // Create custom icon
+            var customIcon = L.divIcon({
+                className: 'custom-marker',
+                html: `<div style="background-color: ${color}; width: ${iconSize[0]}px; height: ${iconSize[1]}px; border-radius: 50%; border: 3px solid white; box-shadow: 0 2px 5px rgba(0,0,0,0.3);"></div>`,
+                iconSize: iconSize,
+                iconAnchor: [iconSize[0]/2, iconSize[1]/2]
+            });
+            
+            var marker = L.marker([issue.lat, issue.lng], {icon: customIcon}).addTo(map);
+            
+            // Create popup content
+            var popupContent = `
+                <div style="min-width: 200px;">
+                    <h6 style="margin: 0 0 8px 0; color: #333;">${issue.title}</h6>
+                    <div style="margin-bottom: 8px;">
+                        <span class="badge" style="background-color: ${color}; color: white;">${issue.priority}</span>
+                        <span class="badge bg-secondary">${issue.status}</span>
+                    </div>
+                    <p style="margin: 0 0 8px 0; font-size: 0.9em; color: #666;">${issue.category}</p>
+                    <div style="border-top: 1px solid #eee; padding-top: 8px;">
+                        <a href="${issue.url}" class="btn btn-sm btn-primary w-100" style="text-decoration: none;">
+                            View Details
+                        </a>
+                    </div>
+                </div>
+            `;
+            
+            marker.bindPopup(popupContent);
+            markers.push(marker);
+        }
+    });
+    
+    // Fit map to show all markers if there are any
+    if (markers.length > 0) {
+        var group = new L.featureGroup(markers);
+        map.fitBounds(group.getBounds().pad(0.1));
+    }
+    
+    // Add locate control
+    L.control.locate({
+        position: 'topright',
+        drawCircle: true,
+        follow: true,
+        setView: true,
+        keepCurrentZoomLevel: true,
+        markerStyle: {
+            weight: 1,
+            opacity: 0.8,
+            fillOpacity: 0.8
+        },
+        circleStyle: {
+            weight: 1,
+            opacity: 0.8,
+            fillOpacity: 0.8
+        },
+        icon: 'fas fa-location-arrow',
+        metric: false,
+        strings: {
+            title: "My location",
+            popup: "You are within {distance} {unit} from this point",
+            outsideMapBoundsMsg: "You seem located outside the map bounds"
+        },
+        locateOptions: {
+            maxZoom: 16,
+            watch: true,
+            enableHighAccuracy: true,
+            maximumAge: 10000,
+            timeout: 10000
+        }
+    }).addTo(map);
+</script>
+{% endblock %}

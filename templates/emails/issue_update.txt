@@ -1,0 +1,19 @@
+Issue Update: {{ issue.title }}
+
+Hello {{ user.username }},
+
+There's an update on your reported issue:
+
+Issue: {{ issue.title }}
+Status: {{ issue.get_status_display }}
+Priority: {{ issue.get_priority_display }}
+Category: {{ issue.category.name }}
+
+Latest Update:
+{{ update.comment }}
+
+View full details: http://{{ domain }}{% url 'issue_detail' issue.id %}
+
+Thank you for helping improve our community!
+
+- CivicIssueReporter System

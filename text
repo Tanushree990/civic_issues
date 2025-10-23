@@ -1,0 +1,65 @@
+civic_issues/
+├── manage.py
+├── civic_issues/
+│   ├── __init__.py
+│   ├── settings.py
+│   ├── urls.py
+│   ├── wsgi.py
+│   └── asgi.py
+├── reports/
+│   ├── __init__.py
+│   ├── admin.py
+│   ├── apps.py
+│   ├── models.py
+│   ├── views.py
+│   ├── urls.py
+│   ├── forms.py
+│   ├── api.py
+│   ├── serializers.py
+│   ├── utils.py
+│   ├── geoutils.py
+│   ├── mobile_views.py
+│   ├── mobile_urls.py
+│   ├── api_urls.py
+│   ├── consumers.py
+│   ├── routing.py
+│   └── management/
+│       └── commands/
+│           └── load_sample_data.py
+├── accounts/
+│   ├── __init__.py
+│   ├── admin.py
+│   ├── apps.py
+│   ├── models.py
+│   ├── views.py
+│   ├── urls.py
+│   └── forms.py
+├── analytics/
+│   ├── __init__.py
+│   ├── admin.py
+│   ├── apps.py
+│   ├── models.py
+│   ├── views.py
+│   └── urls.py
+├── templates/
+│   ├── base.html
+│   ├── home.html
+│   ├── registration/
+│   │   ├── login.html
+│   │   └── register.html
+│   ├── reports/
+│   │   ├── issue_list.html
+│   │   ├── issue_detail.html
+│   │   ├── report_issue.html
+│   │   ├── issue_map.html
+│   │   ├── staff_dashboard.html
+│   │   └── issue_submitted.html
+│   ├── mobile/
+│   │   ├── home.html
+│   │   ├── report_issue.html
+│   │   └── report_success.html
+│   └── analytics/
+│       └── advanced_analytics.html
+└── static/
+    ├── css/
+    └── js/

@@ -1,0 +1,198 @@
+INFO 2025-10-22 19:38:04,141 autoreload 126020 122804 Watching for file changes with StatReloader
+ERROR 2025-10-22 19:38:11,147 log 126020 135856 Internal Server Error: /
+Traceback (most recent call last):
+  File "E:\Work\k22nd\myenv\Lib\site-packages\django\core\handlers\exception.py", line 55, in inner
+    response = get_response(request)
+               ^^^^^^^^^^^^^^^^^^^^^
+  File "E:\Work\k22nd\myenv\Lib\site-packages\django\core\handlers\base.py", line 197, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "E:\Work\k22nd\civic_issues\reports\views.py", line 23, in home_view
+    return render(request, 'home.html', context)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "E:\Work\k22nd\myenv\Lib\site-packages\django\shortcuts.py", line 25, in render
+    content = loader.render_to_string(template_name, context, request, using=using)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "E:\Work\k22nd\myenv\Lib\site-packages\django\template\loader.py", line 62, in render_to_string
+    return template.render(context, request)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "E:\Work\k22nd\myenv\Lib\site-packages\django\template\backends\django.py", line 107, in render
+    return self.template.render(context)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "E:\Work\k22nd\myenv\Lib\site-packages\django\template\base.py", line 169, in render
+    with context.bind_template(self):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.12_3.12.2800.0_x64__qbz5n2kfra8p0\Lib\contextlib.py", line 137, in __enter__
+    return next(self.gen)
+           ^^^^^^^^^^^^^^
+  File "E:\Work\k22nd\myenv\Lib\site-packages\django\template\context.py", line 256, in bind_template
+    processors = template.engine.template_context_processors + self._processors
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "E:\Work\k22nd\myenv\Lib\site-packages\django\utils\functional.py", line 47, in __get__
+    res = instance.__dict__[self.name] = self.func(instance)
+                                         ^^^^^^^^^^^^^^^^^^^
+  File "E:\Work\k22nd\myenv\Lib\site-packages\django\template\engine.py", line 118, in template_context_processors
+    return tuple(import_string(path) for path in context_processors)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "E:\Work\k22nd\myenv\Lib\site-packages\django\template\engine.py", line 118, in <genexpr>
+    return tuple(import_string(path) for path in context_processors)
+                 ^^^^^^^^^^^^^^^^^^^
+  File "E:\Work\k22nd\myenv\Lib\site-packages\django\utils\module_loading.py", line 30, in import_string
+    return cached_import(module_path, class_name)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "E:\Work\k22nd\myenv\Lib\site-packages\django\utils\module_loading.py", line 15, in cached_import
+    module = import_module(module_path)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.12_3.12.2800.0_x64__qbz5n2kfra8p0\Lib\importlib\__init__.py", line 90, in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<frozen importlib._bootstrap>", line 1387, in _gcd_import
+  File "<frozen importlib._bootstrap>", line 1360, in _find_and_load
+  File "<frozen importlib._bootstrap>", line 1324, in _find_and_load_unlocked
+ModuleNotFoundError: No module named 'reports.context_processors'
+ERROR 2025-10-22 19:38:11,168 basehttp 126020 135856 "GET / HTTP/1.1" 500 131555
+WARNING 2025-10-22 19:38:11,347 log 126020 135856 Not Found: /favicon.ico
+INFO 2025-10-22 19:38:11,348 basehttp 126020 135856 - Broken pipe from ('127.0.0.1', 60820)
+INFO 2025-10-22 19:40:43,604 autoreload 126020 122804 E:\Work\k22nd\civic_issues\civic_issues\settings.py changed, reloading.
+INFO 2025-10-22 19:40:46,712 autoreload 113260 119112 Watching for file changes with StatReloader
+INFO 2025-10-22 19:40:51,530 basehttp 113260 119388 "GET / HTTP/1.1" 200 27711
+INFO 2025-10-22 19:40:51,847 basehttp 113260 119388 "GET /static/css/custom.css HTTP/1.1" 200 16190
+INFO 2025-10-22 19:41:04,475 basehttp 113260 119388 "GET /issues/map/ HTTP/1.1" 200 18963
+INFO 2025-10-22 19:41:08,167 basehttp 113260 119388 "GET / HTTP/1.1" 200 27711
+INFO 2025-10-22 19:41:09,354 basehttp 113260 119388 "GET /issues/map/ HTTP/1.1" 200 18963
+INFO 2025-10-22 19:41:10,459 basehttp 113260 119388 "GET /issues/ HTTP/1.1" 200 22822
+INFO 2025-10-22 19:41:18,974 basehttp 113260 119388 "GET /issues/1/ HTTP/1.1" 200 15305
+INFO 2025-10-22 19:41:38,932 basehttp 113260 119388 "GET /accounts/login/ HTTP/1.1" 200 12555
+INFO 2025-10-22 19:41:40,577 basehttp 113260 119388 "GET /accounts/register/ HTTP/1.1" 200 15161
+INFO 2025-10-22 19:41:43,280 basehttp 113260 119388 "GET /issues/map/ HTTP/1.1" 200 18963
+INFO 2025-10-22 19:41:45,122 basehttp 113260 119388 "GET /issues/ HTTP/1.1" 200 22822
+INFO 2025-10-22 19:42:27,342 basehttp 113260 119388 "GET / HTTP/1.1" 200 27711
+ERROR 2025-10-22 19:42:45,209 log 113260 119388 Internal Server Error: /issues/report/
+Traceback (most recent call last):
+  File "E:\Work\k22nd\myenv\Lib\site-packages\django\core\handlers\exception.py", line 55, in inner
+    response = get_response(request)
+               ^^^^^^^^^^^^^^^^^^^^^
+  File "E:\Work\k22nd\myenv\Lib\site-packages\django\core\handlers\base.py", line 197, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "E:\Work\k22nd\myenv\Lib\site-packages\django\views\generic\base.py", line 105, in view
+    return self.dispatch(request, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "E:\Work\k22nd\myenv\Lib\site-packages\django\views\generic\base.py", line 144, in dispatch
+    return handler(request, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "E:\Work\k22nd\myenv\Lib\site-packages\django\views\generic\edit.py", line 178, in get
+    return super().get(request, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "E:\Work\k22nd\myenv\Lib\site-packages\django\views\generic\edit.py", line 142, in get
+    return self.render_to_response(self.get_context_data())
+                                   ^^^^^^^^^^^^^^^^^^^^^^^
+  File "E:\Work\k22nd\myenv\Lib\site-packages\django\views\generic\edit.py", line 72, in get_context_data
+    kwargs["form"] = self.get_form()
+                     ^^^^^^^^^^^^^^^
+  File "E:\Work\k22nd\myenv\Lib\site-packages\django\views\generic\edit.py", line 37, in get_form
+    return form_class(**self.get_form_kwargs())
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "E:\Work\k22nd\civic_issues\reports\forms.py", line 15, in __init__
+    self.fields['category'].queryset = IssueCategory.objects.all()
+                                       ^^^^^^^^^^^^^
+NameError: name 'IssueCategory' is not defined. Did you mean: 'IssueUpdateForm'?
+ERROR 2025-10-22 19:42:45,226 basehttp 113260 119388 "GET /issues/report/ HTTP/1.1" 500 98915
+INFO 2025-10-22 19:42:52,617 basehttp 113260 119388 "GET /issues/map/ HTTP/1.1" 200 18963
+WARNING 2025-10-22 19:43:01,845 log 113260 119388 Not Found: /favicon.ico
+INFO 2025-10-22 19:43:01,847 basehttp 113260 119388 - Broken pipe from ('127.0.0.1', 60859)
+INFO 2025-10-22 19:43:04,784 basehttp 113260 134556 "GET /mobile/ HTTP/1.1" 200 11749
+INFO 2025-10-22 19:43:33,621 basehttp 113260 134556 "GET / HTTP/1.1" 200 27711
+INFO 2025-10-22 19:43:36,321 basehttp 113260 134556 "GET /issues/map/ HTTP/1.1" 200 18963
+ERROR 2025-10-22 19:43:39,352 log 113260 134556 Internal Server Error: /issues/report/
+Traceback (most recent call last):
+  File "E:\Work\k22nd\myenv\Lib\site-packages\django\core\handlers\exception.py", line 55, in inner
+    response = get_response(request)
+               ^^^^^^^^^^^^^^^^^^^^^
+  File "E:\Work\k22nd\myenv\Lib\site-packages\django\core\handlers\base.py", line 197, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "E:\Work\k22nd\myenv\Lib\site-packages\django\views\generic\base.py", line 105, in view
+    return self.dispatch(request, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "E:\Work\k22nd\myenv\Lib\site-packages\django\views\generic\base.py", line 144, in dispatch
+    return handler(request, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "E:\Work\k22nd\myenv\Lib\site-packages\django\views\generic\edit.py", line 178, in get
+    return super().get(request, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "E:\Work\k22nd\myenv\Lib\site-packages\django\views\generic\edit.py", line 142, in get
+    return self.render_to_response(self.get_context_data())
+                                   ^^^^^^^^^^^^^^^^^^^^^^^
+  File "E:\Work\k22nd\myenv\Lib\site-packages\django\views\generic\edit.py", line 72, in get_context_data
+    kwargs["form"] = self.get_form()
+                     ^^^^^^^^^^^^^^^
+  File "E:\Work\k22nd\myenv\Lib\site-packages\django\views\generic\edit.py", line 37, in get_form
+    return form_class(**self.get_form_kwargs())
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "E:\Work\k22nd\civic_issues\reports\forms.py", line 15, in __init__
+    self.fields['category'].queryset = IssueCategory.objects.all()
+                                       ^^^^^^^^^^^^^
+NameError: name 'IssueCategory' is not defined. Did you mean: 'IssueUpdateForm'?
+ERROR 2025-10-22 19:43:39,365 basehttp 113260 134556 "GET /issues/report/ HTTP/1.1" 500 98926
+INFO 2025-10-22 19:47:28,434 basehttp 113260 131616 "GET /admin/ HTTP/1.1" 302 0
+INFO 2025-10-22 19:47:28,527 basehttp 113260 131616 "GET /admin/login/?next=/admin/ HTTP/1.1" 200 4173
+INFO 2025-10-22 19:47:28,604 basehttp 113260 134548 "GET /static/admin/css/dark_mode.css HTTP/1.1" 200 2808
+INFO 2025-10-22 19:47:28,605 basehttp 113260 131616 "GET /static/admin/css/base.css HTTP/1.1" 200 22120
+INFO 2025-10-22 19:47:28,608 basehttp 113260 125176 "GET /static/admin/js/theme.js HTTP/1.1" 200 1653
+INFO 2025-10-22 19:47:28,608 basehttp 113260 135728 "GET /static/admin/css/nav_sidebar.css HTTP/1.1" 200 2810
+INFO 2025-10-22 19:47:28,610 basehttp 113260 19032 "GET /static/admin/js/nav_sidebar.js HTTP/1.1" 200 3063
+INFO 2025-10-22 19:47:28,610 basehttp 113260 136704 "GET /static/admin/css/login.css HTTP/1.1" 200 951
+INFO 2025-10-22 19:47:28,613 basehttp 113260 134548 "GET /static/admin/css/responsive.css HTTP/1.1" 200 16565
+INFO 2025-10-22 19:47:57,063 basehttp 113260 131616 "POST /admin/login/?next=/admin/ HTTP/1.1" 302 0
+INFO 2025-10-22 19:47:57,114 basehttp 113260 131616 "GET /admin/ HTTP/1.1" 200 12103
+INFO 2025-10-22 19:47:57,178 basehttp 113260 134548 "GET /static/admin/css/dashboard.css HTTP/1.1" 200 441
+INFO 2025-10-22 19:47:57,199 basehttp 113260 19032 "GET /static/admin/img/icon-changelink.svg HTTP/1.1" 200 380
+INFO 2025-10-22 19:47:57,200 basehttp 113260 134548 "GET /static/admin/img/icon-addlink.svg HTTP/1.1" 200 331
+INFO 2025-10-22 20:20:52,314 autoreload 13004 26208 Watching for file changes with StatReloader
+INFO 2025-10-22 20:21:01,520 basehttp 13004 33968 "GET / HTTP/1.1" 200 29630
+WARNING 2025-10-22 20:21:01,707 log 13004 34268 Not Found: /favicon.ico
+INFO 2025-10-22 20:21:01,711 basehttp 13004 34268 - Broken pipe from ('127.0.0.1', 61968)
+INFO 2025-10-22 20:21:01,784 basehttp 13004 33968 - Broken pipe from ('127.0.0.1', 61967)
+INFO 2025-10-22 20:21:04,670 basehttp 13004 35580 "GET /issues/report/ HTTP/1.1" 200 22296
+WARNING 2025-10-22 20:21:04,775 log 13004 35580 Not Found: /favicon.ico
+INFO 2025-10-22 20:21:04,779 basehttp 13004 35580 - Broken pipe from ('127.0.0.1', 61970)
+INFO 2025-10-22 20:21:16,592 basehttp 13004 34936 "GET / HTTP/1.1" 200 29630
+INFO 2025-10-22 20:21:20,659 basehttp 13004 34936 "GET /issues/report/ HTTP/1.1" 200 22296
+WARNING 2025-10-22 20:21:20,837 log 13004 34936 Not Found: /favicon.ico
+INFO 2025-10-22 20:21:20,841 basehttp 13004 34936 - Broken pipe from ('127.0.0.1', 61972)
+INFO 2025-10-22 20:22:07,270 basehttp 13004 42816 "GET /issues/map/ HTTP/1.1" 200 20882
+WARNING 2025-10-22 20:22:07,614 log 13004 42816 Not Found: /favicon.ico
+INFO 2025-10-22 20:22:07,618 basehttp 13004 42816 - Broken pipe from ('127.0.0.1', 61999)
+INFO 2025-10-22 20:22:09,456 basehttp 13004 37460 "GET /issues/ HTTP/1.1" 200 26103
+INFO 2025-10-22 20:23:09,006 basehttp 13004 37460 "GET / HTTP/1.1" 200 29630
+INFO 2025-10-22 20:23:12,063 basehttp 13004 37460 "GET /issues/report/ HTTP/1.1" 200 22296
+INFO 2025-10-22 20:24:15,861 basehttp 13004 37460 "POST /issues/report/ HTTP/1.1" 302 0
+INFO 2025-10-22 20:24:15,883 basehttp 13004 37460 "GET /submitted/ HTTP/1.1" 200 15889
+INFO 2025-10-22 20:24:15,957 basehttp 13004 37460 "GET /static/css/custom.css HTTP/1.1" 200 16190
+INFO 2025-10-22 20:24:19,402 basehttp 13004 37460 "GET /issues/ HTTP/1.1" 200 27597
+INFO 2025-10-22 20:24:24,214 basehttp 13004 37460 "GET /issues/7/ HTTP/1.1" 200 17321
+INFO 2025-10-22 20:24:24,310 basehttp 13004 37460 "GET /media/issue_photos/issue_None/ca1.jpg HTTP/1.1" 200 41716
+INFO 2025-10-22 20:24:33,792 basehttp 13004 37460 "GET /issues/ HTTP/1.1" 200 27597
+INFO 2025-10-22 20:24:40,156 basehttp 13004 37460 "GET / HTTP/1.1" 200 29630
+INFO 2025-10-22 20:29:58,477 basehttp 13004 85524 "GET /issues/map/ HTTP/1.1" 200 21047
+INFO 2025-10-22 20:30:05,807 basehttp 13004 85524 "GET /issues/7/ HTTP/1.1" 200 17321
+INFO 2025-10-22 20:30:05,896 basehttp 13004 85524 "GET /media/issue_photos/issue_None/ca1.jpg HTTP/1.1" 304 0
+INFO 2025-10-22 20:30:12,198 basehttp 13004 85524 "GET /issues/1/ HTTP/1.1" 200 17224
+INFO 2025-10-22 20:30:36,329 basehttp 13004 85524 "GET /issues/report/ HTTP/1.1" 200 22296
+INFO 2025-10-22 20:30:37,885 basehttp 13004 85524 "GET /issues/report/ HTTP/1.1" 200 22296
+INFO 2025-10-22 20:30:48,395 basehttp 13004 85524 "GET /issues/ HTTP/1.1" 200 27597
+INFO 2025-10-22 20:30:50,945 basehttp 13004 85524 "GET / HTTP/1.1" 200 29630
+INFO 2025-10-22 20:31:10,689 basehttp 13004 85524 "GET /issues/map/ HTTP/1.1" 200 21047
+INFO 2025-10-22 20:31:48,174 basehttp 13004 85524 "GET /issues/ HTTP/1.1" 200 27597
+WARNING 2025-10-22 20:31:48,342 log 13004 85524 Not Found: /favicon.ico
+INFO 2025-10-22 20:31:48,348 basehttp 13004 85524 - Broken pipe from ('127.0.0.1', 62058)
+INFO 2025-10-22 20:32:04,336 basehttp 13004 86916 "GET /issues/7/ HTTP/1.1" 200 17321
+INFO 2025-10-22 20:32:04,430 basehttp 13004 86916 "GET /media/issue_photos/issue_None/ca1.jpg HTTP/1.1" 200 41716
+INFO 2025-10-22 20:32:13,104 basehttp 13004 86916 "GET /issues/5/ HTTP/1.1" 200 17238
+INFO 2025-10-22 20:32:22,478 basehttp 13004 86916 "GET / HTTP/1.1" 200 29630
+INFO 2025-10-22 20:32:24,782 basehttp 13004 86916 "GET /issues/ HTTP/1.1" 200 27597
+INFO 2025-10-22 20:32:25,972 basehttp 13004 86916 "GET /issues/map/ HTTP/1.1" 200 21047
+INFO 2025-10-22 20:32:27,308 basehttp 13004 86916 "GET / HTTP/1.1" 200 29630
+INFO 2025-10-22 20:32:28,814 basehttp 13004 86916 "GET /issues/ HTTP/1.1" 200 27597
+INFO 2025-10-22 20:32:30,307 basehttp 13004 86916 "GET /issues/report/ HTTP/1.1" 200 22296

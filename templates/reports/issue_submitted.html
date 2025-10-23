@@ -1,0 +1,57 @@
+{% extends 'base.html' %}
+
+{% block title %}Issue Submitted - CivicIssueReporter{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-8 col-lg-6">
+        <div class="card border-success shadow">
+            <div class="card-body text-center py-5">
+                <div class="mb-4">
+                    <i class="fas fa-check-circle text-success" style="font-size: 5rem;"></i>
+                </div>
+                <h2 class="text-success mb-3">Issue Reported Successfully!</h2>
+                <p class="lead mb-4">Thank you for helping improve our community. Your report makes a difference.</p>
+                
+                <div class="card bg-light mb-4">
+                    <div class="card-body">
+                        <h5 class="card-title">What happens next?</h5>
+                        <div class="row text-start mt-3">
+                            <div class="col-md-4 text-center mb-3">
+                                <i class="fas fa-search fa-2x text-primary mb-2"></i>
+                                <h6>Review</h6>
+                                <small class="text-muted">Our team will review your report</small>
+                            </div>
+                            <div class="col-md-4 text-center mb-3">
+                                <i class="fas fa-tasks fa-2x text-warning mb-2"></i>
+                                <h6>Process</h6>
+                                <small class="text-muted">Issue will be assigned to the right department</small>
+                            </div>
+                            <div class="col-md-4 text-center mb-3">
+                                <i class="fas fa-check-double fa-2x text-success mb-2"></i>
+                                <h6>Resolve</h6>
+                                <small class="text-muted">You'll receive updates on progress</small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="d-grid gap-2 d-md-flex justify-content-md-center">
+                    <a href="{% url 'issue_list' %}" class="btn btn-primary me-md-2">
+                        <i class="fas fa-list"></i> View All Issues
+                    </a>
+                    <a href="{% url 'report_issue' %}" class="btn btn-outline-primary">
+                        <i class="fas fa-plus-circle"></i> Report Another Issue
+                    </a>
+                </div>
+                
+                <div class="mt-4">
+                    <a href="{% url 'mobile_home' %}" class="btn btn-sm btn-outline-secondary">
+                        <i class="fas fa-mobile-alt"></i> Switch to Mobile View
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,293 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Analytics Dashboard - CivicIssueReporter{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-12">
+        <h1><i class="fas fa-chart-line"></i> Analytics Dashboard</h1>
+        <p class="text-muted">Comprehensive insights and performance metrics.</p>
+    </div>
+</div>
+
+<!-- Period Filter -->
+<div class="card mb-4">
+    <div class="card-body">
+        <form method="get" class="row g-3 align-items-end">
+            <div class="col-md-3">
+                <label class="form-label fw-bold">Time Period</label>
+                <select name="period" class="form-select" onchange="this.form.submit()">
+                    <option value="7days" {% if period == '7days' %}selected{% endif %}>Last 7 Days</option>
+                    <option value="30days" {% if period == '30days' %}selected{% endif %}>Last 30 Days</option>
+                    <option value="90days" {% if period == '90days' %}selected{% endif %}>Last 90 Days</option>
+                </select>
+            </div>
+            <div class="col-md-9">
+                <div class="text-muted">
+                    <i class="fas fa-calendar"></i> Showing data from {{ start_date }} to {{ end_date }}
+                </div>
+            </div>
+        </form>
+    </div>
+</div>
+
+<!-- Key Metrics -->
+<div class="row">
+    <div class="col-md-3 mb-4">
+        <div class="card text-white bg-primary">
+            <div class="card-body">
+                <div class="d-flex justify-content-between">
+                    <div>
+                        <h2 class="display-6">{{ total_issues }}</h2>
+                        <p class="mb-0">Total Issues</p>
+                    </div>
+                    <div class="align-self-center">
+                        <i class="fas fa-bug fa-2x opacity-50"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3 mb-4">
+        <div class="card text-white bg-success">
+            <div class="card-body">
+                <div class="d-flex justify-content-between">
+                    <div>
+                        <h2 class="display-6">{{ resolved_issues }}</h2>
+                        <p class="mb-0">Resolved Issues</p>
+                    </div>
+                    <div class="align-self-center">
+                        <i class="fas fa-check-circle fa-2x opacity-50"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3 mb-4">
+        <div class="card text-white bg-info">
+            <div class="card-body">
+                <div class="d-flex justify-content-between">
+                    <div>
+                        <h2 class="display-6">{{ resolution_rate|floatformat:1 }}%</h2>
+                        <p class="mb-0">Resolution Rate</p>
+                    </div>
+                    <div class="align-self-center">
+                        <i class="fas fa-percentage fa-2x opacity-50"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3 mb-4">
+        <div class="card text-white bg-warning">
+            <div class="card-body">
+                <div class="d-flex justify-content-between">
+                    <div>
+                        <h2 class="display-6">{{ avg_resolution_hours }}</h2>
+                        <p class="mb-0">Avg Resolution (hours)</p>
+                    </div>
+                    <div class="align-self-center">
+                        <i class="fas fa-clock fa-2x opacity-50"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Charts -->
+<div class="row mt-2">
+    <div class="col-md-8">
+        <div class="card">
+            <div class="card-header">
+                <h5 class="mb-0"><i class="fas fa-chart-bar"></i> Daily Issue Trends</h5>
+            </div>
+            <div class="card-body">
+                <canvas id="dailyTrendsChart" height="100"></canvas>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card">
+            <div class="card-header">
+                <h5 class="mb-0"><i class="fas fa-chart-pie"></i> Category Distribution</h5>
+            </div>
+            <div class="card-body">
+                <canvas id="categoryChart" height="250"></canvas>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Department Performance -->
+<div class="card mt-4">
+    <div class="card-header">
+        <h5 class="mb-0"><i class="fas fa-building"></i> Department Performance</h5>
+    </div>
+    <div class="card-body">
+        <div class="table-responsive">
+            <table class="table table-striped">
+                <thead class="table-dark">
+                    <tr>
+                        <th>Department</th>
+                        <th>Total Issues</th>
+                        <th>Resolved</th>
+                        <th>Resolution Rate</th>
+                        <th>Avg Resolution Time</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for dept in department_stats %}
+                    <tr>
+                        <td>
+                            <strong>{{ dept.auto_routed_department }}</strong>
+                        </td>
+                        <td>{{ dept.total }}</td>
+                        <td>{{ dept.resolved }}</td>
+                        <td>
+                            <span class="badge {% if dept.resolved|default:0 > 0 %}bg-success{% else %}bg-secondary{% endif %}">
+                                {% widthratio dept.resolved dept.total 100 %}%
+                            </span>
+                        </td>
+                        <td>
+                            {% if dept.avg_resolution %}
+                                {{ dept.avg_resolution|floatformat:1 }} hours
+                            {% else %}
+                                <span class="text-muted">N/A</span>
+                            {% endif %}
+                        </td>
+                    </tr>
+                    {% empty %}
+                    <tr>
+                        <td colspan="5" class="text-center py-4">
+                            <i class="fas fa-building fa-2x text-muted mb-2"></i>
+                            <p class="text-muted mb-0">No department data available</p>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+<!-- Category Breakdown -->
+<div class="card mt-4">
+    <div class="card-header">
+        <h5 class="mb-0"><i class="fas fa-tags"></i> Category Performance</h5>
+    </div>
+    <div class="card-body">
+        <div class="table-responsive">
+            <table class="table table-striped">
+                <thead class="table-light">
+                    <tr>
+                        <th>Category</th>
+                        <th>Total Issues</th>
+                        <th>Resolved</th>
+                        <th>Resolution Rate</th>
+                        <th>Department</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for category in category_stats %}
+                    <tr>
+                        <td>{{ category.name }}</td>
+                        <td>{{ category.total_issues }}</td>
+                        <td>{{ category.resolved_issues }}</td>
+                        <td>
+                            <div class="progress" style="height: 20px;">
+                                <div class="progress-bar {% if category.resolution_rate > 70 %}bg-success{% elif category.resolution_rate > 40 %}bg-warning{% else %}bg-danger{% endif %}" 
+                                     style="width: {{ category.resolution_rate }}%">
+                                    {{ category.resolution_rate|floatformat:1 }}%
+                                </div>
+                            </div>
+                        </td>
+                        <td>
+                            <span class="badge bg-secondary">{{ category.department }}</span>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script>
+    // Daily Trends Chart
+    const dailyData = {{ daily_data_json|safe }};
+    const dailyCtx = document.getElementById('dailyTrendsChart').getContext('2d');
+    new Chart(dailyCtx, {
+        type: 'line',
+        data: {
+            labels: dailyData.map(d => {
+                const date = new Date(d.date);
+                return date.toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
+            }),
+            datasets: [{
+                label: 'Issues Reported',
+                data: dailyData.map(d => d.count),
+                borderColor: '#007bff',
+                backgroundColor: 'rgba(0, 123, 255, 0.1)',
+                borderWidth: 2,
+                fill: true,
+                tension: 0.4
+            }]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+                legend: {
+                    display: false
+                }
+            },
+            scales: {
+                y: {
+                    beginAtZero: true,
+                    ticks: {
+                        stepSize: 1
+                    }
+                }
+            }
+        }
+    });
+
+    // Category Distribution Chart
+    const categoryData = {{ category_stats|safe }};
+    const categoryCtx = document.getElementById('categoryChart').getContext('2d');
+    new Chart(categoryCtx, {
+        type: 'doughnut',
+        data: {
+            labels: categoryData.map(c => c.name),
+            datasets: [{
+                data: categoryData.map(c => c.total_issues),
+                backgroundColor: [
+                    '#007bff', '#28a745', '#ffc107', '#dc3545', '#6c757d',
+                    '#6610f2', '#e83e8c', '#fd7e14', '#20c997', '#0dcaf0'
+                ],
+                borderWidth: 2,
+                borderColor: '#fff'
+            }]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+                legend: {
+                    position: 'bottom',
+                    labels: {
+                        padding: 20,
+                        usePointStyle: true,
+                        boxWidth: 10
+                    }
+                }
+            }
+        }
+    });
+</script>
+{% endblock %}

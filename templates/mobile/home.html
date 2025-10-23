@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CivicIssueReporter Mobile</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        .mobile-header { 
+            background: linear-gradient(135deg, #007bff, #0056b3);
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        .btn-mobile-primary { 
+            background: #007bff; 
+            color: white; 
+            border-radius: 15px; 
+            padding: 15px;
+            border: none;
+            font-weight: 500;
+        }
+        .btn-mobile-secondary { 
+            background: #6c757d; 
+            color: white; 
+            border-radius: 15px; 
+            padding: 15px;
+            border: none;
+            font-weight: 500;
+        }
+        .nav-bottom {
+            background: white;
+            border-top: 2px solid #e9ecef;
+            padding: 10px 0;
+        }
+        .nav-item.active a {
+            color: #007bff !important;
+        }
+        .issue-card {
+            border-radius: 12px;
+            border: none;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            margin-bottom: 12px;
+        }
+        .category-chip {
+            background: #e9ecef;
+            border-radius: 20px;
+            padding: 8px 16px;
+            font-size: 0.85em;
+            text-align: center;
+        }
+    </style>
+</head>
+<body class="bg-light">
+    <!-- Header -->
+    <div class="mobile-header text-white p-3 sticky-top">
+        <div class="d-flex justify-content-between align-items-center">
+            <h5 class="mb-0">
+                <i class="fas fa-city"></i> CivicReporter
+            </h5>
+            {% if user.is_authenticated %}
+            <span class="badge bg-light text-dark">
+                <i class="fas fa-user"></i> {{ user.username }}
+            </span>
+            {% else %}
+            <a href="{% url 'login' %}" class="text-white">
+                <i class="fas fa-sign-in-alt"></i>
+            </a>
+            {% endif %}
+        </div>
+    </div>
+
+    <div class="container mt-3 mb-5">
+        <!-- Quick Actions -->
+        <div class="row g-2 mb-4">
+            <div class="col-6">
+                <a href="{% url 'mobile_report_issue' %}" class="btn btn-mobile-primary w-100 d-block py-4 text-center">
+                    <i class="fas fa-plus fa-2x mb-2"></i><br>
+                    Report Issue
+                </a>
+            </div>
+            <div class="col-6">
+                <a href="{% url 'issue_map' %}" class="btn btn-mobile-secondary w-100 d-block py-4 text-center">
+                    <i class="fas fa-map fa-2x mb-2"></i><br>
+                    View Map
+                </a>
+            </div>
+        </div>
+
+        <!-- Recent Issues -->
+        <div class="card issue-card">
+            <div class="card-header bg-white">
+                <h6 class="mb-0"><i class="fas fa-clock text-primary"></i> Recent Issues</h6>
+            </div>
+            <div class="card-body p-0">
+                {% for issue in recent_issues %}
+                <div class="border-bottom p-3">
+                    <div class="d-flex justify-content-between align-items-start mb-2">
+                        <strong class="flex-grow-1 me-2">{{ issue.title|truncatewords:6 }}</strong>
+                        <span class="badge {% if issue.status == 'submitted' %}bg-primary{% elif issue.status == 'in_progress' %}bg-warning{% else %}bg-success{% endif %}">
+                            {{ issue.get_status_display }}
+                        </span>
+                    </div>
+                    <div class="d-flex justify-content-between align-items-center">
+                        <small class="text-muted">{{ issue.category.name }}</small>
+                        <small class="text-muted">{{ issue.created_at|timesince }} ago</small>
+                    </div>
+                </div>
+                {% empty %}
+                <div class="text-center py-4">
+                    <i class="fas fa-inbox fa-2x text-muted mb-2"></i>
+                    <p class="text-muted mb-0">No issues reported yet</p>
+                    <a href="{% url 'mobile_report_issue' %}" class="btn btn-primary btn-sm mt-2">
+                        Be the first to report
+                    </a>
+                </div>
+                {% endfor %}
+                
+                {% if recent_issues %}
+                <div class="p-3 text-center">
+                    <a href="{% url 'issue_list' %}" class="btn btn-outline-primary btn-sm">
+                        View All Issues
+                    </a>
+                </div>
+                {% endif %}
+            </div>
+        </div>
+
+        <!-- Categories -->
+        <div class="card issue-card mt-3">
+            <div class="card-header bg-white">
+                <h6 class="mb-0"><i class="fas fa-tags text-primary"></i> Issue Categories</h6>
+            </div>
+            <div class="card-body">
+                <div class="row g-2">
+                    {% for category in categories %}
+                    <div class="col-6">
+                        <div class="category-chip">
+                            {{ category.name }}
+                        </div>
+                    </div>
+                    {% endfor %}
+                </div>
+            </div>
+        </div>
+
+        <!-- Quick Stats -->
+        <div class="card issue-card mt-3">
+            <div class="card-header bg-white">
+                <h6 class="mb-0"><i class="fas fa-chart-bar text-primary"></i> Quick Stats</h6>
+            </div>
+            <div class="card-body">
+                <div class="row text-center">
+                    <div class="col-4">
+                        <h5 class="text-primary mb-1">{{ total_issues|default:"0" }}</h5>
+                        <small class="text-muted">Total</small>
+                    </div>
+                    <div class="col-4">
+                        <h5 class="text-warning mb-1">{{ active_issues|default:"0" }}</h5>
+                        <small class="text-muted">Active</small>
+                    </div>
+                    <div class="col-4">
+                        <h5 class="text-success mb-1">{{ resolved_issues|default:"0" }}</h5>
+                        <small class="text-muted">Resolved</small>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bottom Navigation -->
+    <div class="nav-bottom fixed-bottom">
+        <div class="container">
+            <div class="row text-center">
+                <div class="col-3">
+                    <a href="{% url 'mobile_home' %}" class="text-primary text-decoration-none">
+                        <i class="fas fa-home fa-lg"></i><br>
+                        <small>Home</small>
+                    </a>
+                </div>
+                <div class="col-3">
+                    <a href="{% url 'issue_map' %}" class="text-muted text-decoration-none">
+                        <i class="fas fa-map fa-lg"></i><br>
+                        <small>Map</small>
+                    </a>
+                </div>
+                <div class="col-3">
+                    <a href="{% url 'issue_list' %}" class="text-muted text-decoration-none">
+                        <i class="fas fa-list fa-lg"></i><br>
+                        <small>Issues</small>
+                    </a>
+                </div>
+                <div class="col-3">
+                    {% if user.is_authenticated %}
+                    <a href="{% url 'logout' %}" class="text-muted text-decoration-none">
+                        <i class="fas fa-user fa-lg"></i><br>
+                        <small>Profile</small>
+                    </a>
+                    {% else %}
+                    <a href="{% url 'login' %}" class="text-muted text-decoration-none">
+                        <i class="fas fa-sign-in-alt fa-lg"></i><br>
+                        <small>Login</small>
+                    </a>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // Simple touch enhancements
+        document.addEventListener('DOMContentLoaded', function() {
+            // Add active state to nav items
+            const currentPage = window.location.pathname;
+            const navItems = document.querySelectorAll('.nav-item');
+            
+            navItems.forEach(item => {
+                const link = item.querySelector('a');
+                if (link.getAttribute('href') === currentPage) {
+                    item.classList.add('active');
+                }
+            });
+            
+            // Add loading states to buttons
+            const buttons = document.querySelectorAll('a.btn');
+            buttons.forEach(button => {
+                button.addEventListener('click', function() {
+                    this.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Loading...';
+                });
+            });
+        });
+    </script>
+</body>
+</html>

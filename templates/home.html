@@ -1,0 +1,629 @@
+{% extends 'base.html' %}
+
+{% block title %}Home - Civic Issue Reporter - Make Your Community Better{% endblock %}
+
+{% block content %}
+<!-- Hero Section -->
+<section class="hero-section">
+    <div class="container">
+        <div class="row align-items-center min-vh-80">
+            <div class="col-lg-6">
+                <div class="hero-content">
+                    <h1 class="hero-title">
+                        Report Civic Issues. 
+                        <span class="gradient-text">Improve Your Community.</span>
+                    </h1>
+                    <p class="hero-description">
+                        A powerful platform that connects citizens with local government to report, 
+                        track, and resolve everyday civic issues. Together, we can make our neighborhoods 
+                        better places to live, work, and play.
+                    </p>
+                    <div class="hero-actions">
+                        <a href="{% url 'report_issue' %}" class="btn btn-primary btn-hero">
+                            <i class="fas fa-plus-circle"></i>
+                            Report an Issue
+                        </a>
+                        <a href="{% url 'issue_map' %}" class="btn btn-outline-light btn-hero">
+                            <i class="fas fa-map-marked-alt"></i>
+                            View Live Map
+                        </a>
+                    </div>
+                    <div class="hero-stats">
+                        <div class="stat-item">
+                            <span class="stat-number">{{ total_issues|default:"1,234" }}</span>
+                            <span class="stat-label">Issues Reported</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-number">{{ resolved_issues|default:"890" }}</span>
+                            <span class="stat-label">Issues Resolved</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-number">{{ users_count|default:"2,567" }}</span>
+                            <span class="stat-label">Community Members</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-6">
+                <div class="hero-visual">
+                    <div class="floating-card card-1">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <span>Live Issue Tracking</span>
+                    </div>
+                    <div class="floating-card card-2">
+                        <i class="fas fa-camera"></i>
+                        <span>Photo Evidence</span>
+                    </div>
+                    <div class="floating-card card-3">
+                        <i class="fas fa-chart-line"></i>
+                        <span>Real-time Analytics</span>
+                    </div>
+                    <div class="hero-image">
+                        <div class="mockup-dashboard">
+                            <div class="mockup-header"></div>
+                            <div class="mockup-content">
+                                <div class="mockup-map"></div>
+                                <div class="mockup-stats">
+                                    <div class="stat-dot"></div>
+                                    <div class="stat-dot"></div>
+                                    <div class="stat-dot"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Features Section -->
+<section class="features-section py-5">
+    <div class="container">
+        <div class="row mb-5">
+            <div class="col-12 text-center">
+                <h2 class="section-title">How It Works</h2>
+                <p class="section-subtitle">Simple steps to make a big impact in your community</p>
+            </div>
+        </div>
+        <div class="row g-4">
+            <div class="col-lg-3 col-md-6">
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-map-marker-alt"></i>
+                    </div>
+                    <h4>1. Spot an Issue</h4>
+                    <p>Notice a pothole, broken streetlight, or any civic problem in your neighborhood.</p>
+                </div>
+            </div>
+            <div class="col-lg-3 col-md-6">
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-camera"></i>
+                    </div>
+                    <h4>2. Report with Photo</h4>
+                    <p>Take a photo and provide details about the issue using our mobile-friendly platform.</p>
+                </div>
+            </div>
+            <div class="col-lg-3 col-md-6">
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-bell"></i>
+                    </div>
+                    <h4>3. Get Notified</h4>
+                    <p>Receive updates as your report gets reviewed and assigned to the right department.</p>
+                </div>
+            </div>
+            <div class="col-lg-3 col-md-6">
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-check-circle"></i>
+                    </div>
+                    <h4>4. See Results</h4>
+                    <p>Track progress and celebrate when the issue is resolved, making your community better.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Issue Categories -->
+<section class="categories-section py-5 bg-light">
+    <div class="container">
+        <div class="row mb-5">
+            <div class="col-12 text-center">
+                <h2 class="section-title">Common Issue Categories</h2>
+                <p class="section-subtitle">Report any of these common civic problems</p>
+            </div>
+        </div>
+        <div class="row g-4">
+            <div class="col-lg-2 col-md-4 col-6">
+                <div class="category-card">
+                    <i class="fas fa-road"></i>
+                    <span>Potholes</span>
+                </div>
+            </div>
+            <div class="col-lg-2 col-md-4 col-6">
+                <div class="category-card">
+                    <i class="fas fa-lightbulb"></i>
+                    <span>Street Lights</span>
+                </div>
+            </div>
+            <div class="col-lg-2 col-md-4 col-6">
+                <div class="category-card">
+                    <i class="fas fa-trash"></i>
+                    <span>Trash Collection</span>
+                </div>
+            </div>
+            <div class="col-lg-2 col-md-4 col-6">
+                <div class="category-card">
+                    <i class="fas fa-spray-can"></i>
+                    <span>Graffiti</span>
+                </div>
+            </div>
+            <div class="col-lg-2 col-md-4 col-6">
+                <div class="category-card">
+                    <i class="fas fa-tree"></i>
+                    <span>Parks</span>
+                </div>
+            </div>
+            <div class="col-lg-2 col-md-4 col-6">
+                <div class="category-card">
+                    <i class="fas fa-traffic-light"></i>
+                    <span>Traffic Signals</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Stats Section -->
+<section class="stats-section py-5">
+    <div class="container">
+        <div class="row g-4">
+            <div class="col-lg-3 col-md-6">
+                <div class="stat-card primary">
+                    <i class="fas fa-bug"></i>
+                    <div class="stat-content">
+                        <h3>{{ total_issues|default:"1,234" }}</h3>
+                        <p>Total Issues Reported</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-3 col-md-6">
+                <div class="stat-card success">
+                    <i class="fas fa-check-circle"></i>
+                    <div class="stat-content">
+                        <h3>{{ resolved_issues|default:"890" }}</h3>
+                        <p>Issues Successfully Resolved</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-3 col-md-6">
+                <div class="stat-card warning">
+                    <i class="fas fa-users"></i>
+                    <div class="stat-content">
+                        <h3>{{ users_count|default:"2,567" }}</h3>
+                        <p>Active Community Members</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-3 col-md-6">
+                <div class="stat-card info">
+                    <i class="fas fa-clock"></i>
+                    <div class="stat-content">
+                        <h3>24h</h3>
+                        <p>Average Response Time</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- CTA Section -->
+<section class="cta-section py-5">
+    <div class="container">
+        <div class="row justify-content-center text-center">
+            <div class="col-lg-8">
+                <h2 class="cta-title">Ready to Make a Difference?</h2>
+                <p class="cta-description">
+                    Join thousands of citizens who are actively improving their communities. 
+                    Your report could be the one that makes your neighborhood safer and more beautiful.
+                </p>
+                <div class="cta-actions">
+                    <a href="{% url 'report_issue' %}" class="btn btn-primary btn-lg">
+                        <i class="fas fa-plus-circle"></i>
+                        Report Your First Issue
+                    </a>
+                    <a href="{% url 'issue_map' %}" class="btn btn-outline-light btn-lg">
+                        <i class="fas fa-explore"></i>
+                        Explore Current Issues
+                    </a>
+                </div>
+                <div class="mobile-cta mt-4">
+                    <a href="{% url 'mobile_home' %}" class="btn btn-outline-light">
+                        <i class="fas fa-mobile-alt"></i>
+                        Use Mobile Version
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}
+
+{% block extra_css %}
+<style>
+/* Hero Section */
+.hero-section {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    padding: 4rem 0;
+    position: relative;
+    overflow: hidden;
+}
+
+.min-vh-80 {
+    min-height: 80vh;
+}
+
+.hero-title {
+    font-size: 3.5rem;
+    font-weight: 800;
+    line-height: 1.2;
+    margin-bottom: 1.5rem;
+}
+
+.hero-description {
+    font-size: 1.25rem;
+    line-height: 1.6;
+    margin-bottom: 2rem;
+    opacity: 0.9;
+}
+
+.hero-actions {
+    display: flex;
+    gap: 1rem;
+    margin-bottom: 3rem;
+    flex-wrap: wrap;
+}
+
+.btn-hero {
+    padding: 1rem 2rem;
+    font-size: 1.1rem;
+    font-weight: 600;
+    border-radius: 50px;
+}
+
+.hero-stats {
+    display: flex;
+    gap: 2rem;
+}
+
+.stat-item {
+    text-align: center;
+}
+
+.stat-number {
+    display: block;
+    font-size: 2rem;
+    font-weight: 800;
+    color: #4cc9f0;
+}
+
+.stat-label {
+    font-size: 0.9rem;
+    opacity: 0.8;
+}
+
+/* Hero Visual */
+.hero-visual {
+    position: relative;
+    height: 400px;
+}
+
+.floating-card {
+    position: absolute;
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 15px;
+    padding: 1rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    color: white;
+    font-weight: 600;
+    animation: float 3s ease-in-out infinite;
+}
+
+.floating-card i {
+    color: #4cc9f0;
+}
+
+.card-1 {
+    top: 10%;
+    left: 10%;
+    animation-delay: 0s;
+}
+
+.card-2 {
+    top: 60%;
+    right: 10%;
+    animation-delay: 1s;
+}
+
+.card-3 {
+    bottom: 20%;
+    left: 20%;
+    animation-delay: 2s;
+}
+
+@keyframes float {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-10px); }
+}
+
+.hero-image {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 300px;
+    height: 200px;
+}
+
+.mockup-dashboard {
+    background: rgba(255, 255, 255, 0.9);
+    border-radius: 15px;
+    padding: 1rem;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+}
+
+.mockup-header {
+    background: var(--gradient-primary);
+    height: 20px;
+    border-radius: 10px;
+    margin-bottom: 1rem;
+}
+
+.mockup-content {
+    display: flex;
+    gap: 1rem;
+    height: 120px;
+}
+
+.mockup-map {
+    flex: 2;
+    background: linear-gradient(45deg, #e0e0e0, #f5f5f5);
+    border-radius: 8px;
+    position: relative;
+    overflow: hidden;
+}
+
+.mockup-map::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 80%;
+    height: 80%;
+    background: 
+        linear-gradient(90deg, transparent 49%, #4361ee 49%, #4361ee 51%, transparent 51%),
+        linear-gradient(0deg, transparent 49%, #4361ee 49%, #4361ee 51%, transparent 51%);
+}
+
+.mockup-stats {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.stat-dot {
+    background: var(--gradient-primary);
+    height: 20px;
+    border-radius: 10px;
+}
+
+.stat-dot:nth-child(2) {
+    background: var(--gradient-success);
+}
+
+.stat-dot:nth-child(3) {
+    background: var(--gradient-warning);
+}
+
+/* Sections */
+.section-title {
+    font-size: 2.5rem;
+    font-weight: 800;
+    margin-bottom: 1rem;
+    background: linear-gradient(135deg, #4361ee, #f72585);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.section-subtitle {
+    font-size: 1.2rem;
+    color: #666;
+    margin-bottom: 2rem;
+}
+
+/* Features */
+.features-section {
+    background: white;
+}
+
+.feature-card {
+    text-align: center;
+    padding: 2rem 1rem;
+    border-radius: var(--border-radius);
+    transition: var(--transition);
+    background: rgba(255, 255, 255, 0.9);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    height: 100%;
+}
+
+.feature-card:hover {
+    transform: translateY(-10px);
+    box-shadow: var(--shadow-hover);
+}
+
+.feature-icon {
+    width: 80px;
+    height: 80px;
+    background: var(--gradient-primary);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 1.5rem;
+    font-size: 2rem;
+    color: white;
+}
+
+.feature-card h4 {
+    font-weight: 700;
+    margin-bottom: 1rem;
+    color: var(--dark);
+}
+
+.feature-card p {
+    color: #666;
+    line-height: 1.6;
+}
+
+/* Categories */
+.categories-section {
+    background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+}
+
+.category-card {
+    text-align: center;
+    padding: 1.5rem 0.5rem;
+    background: white;
+    border-radius: 15px;
+    transition: var(--transition);
+    box-shadow: var(--shadow-soft);
+    border: 2px solid transparent;
+}
+
+.category-card:hover {
+    transform: translateY(-5px);
+    border-color: var(--primary);
+    box-shadow: var(--shadow-hover);
+}
+
+.category-card i {
+    font-size: 2rem;
+    color: var(--primary);
+    margin-bottom: 0.5rem;
+    display: block;
+}
+
+.category-card span {
+    font-weight: 600;
+    color: var(--dark);
+}
+
+/* Stats */
+.stats-section {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+}
+
+.stat-card {
+    display: flex;
+    align-items: center;
+    background: rgba(255, 255, 255, 0.95);
+    padding: 2rem;
+    border-radius: var(--border-radius);
+    box-shadow: var(--shadow-soft);
+    transition: var(--transition);
+    backdrop-filter: blur(10px);
+}
+
+.stat-card:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--shadow-hover);
+}
+
+.stat-card i {
+    font-size: 3rem;
+    margin-right: 1.5rem;
+}
+
+.stat-card.primary i { color: var(--primary); }
+.stat-card.success i { color: var(--success); }
+.stat-card.warning i { color: var(--warning); }
+.stat-card.info i { color: var(--info); }
+
+.stat-content h3 {
+    font-size: 2.5rem;
+    font-weight: 800;
+    margin-bottom: 0.5rem;
+    color: var(--dark);
+}
+
+.stat-content p {
+    color: #666;
+    margin: 0;
+    font-weight: 600;
+}
+
+/* CTA Section */
+.cta-section {
+    background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+    color: white;
+    text-align: center;
+}
+
+.cta-title {
+    font-size: 2.5rem;
+    font-weight: 800;
+    margin-bottom: 1rem;
+    color: white;
+}
+
+.cta-description {
+    font-size: 1.2rem;
+    margin-bottom: 2rem;
+    opacity: 0.9;
+    line-height: 1.6;
+}
+
+.cta-actions {
+    display: flex;
+    gap: 1rem;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .hero-title {
+        font-size: 2.5rem;
+    }
+    
+    .hero-actions {
+        flex-direction: column;
+    }
+    
+    .hero-stats {
+        justify-content: center;
+    }
+    
+    .cta-actions {
+        flex-direction: column;
+        align-items: center;
+    }
+    
+    .floating-card {
+        display: none;
+    }
+}
+</style>
+{% endblock %}

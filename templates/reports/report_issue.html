@@ -1,0 +1,177 @@
+{% extends 'base.html' %}
+
+{% block title %}Report Issue - CivicIssueReporter{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-10 col-lg-8">
+        <div class="card shadow">
+            <div class="card-header bg-primary text-white">
+                <h4 class="mb-0"><i class="fas fa-plus-circle"></i> Report New Issue</h4>
+            </div>
+            <div class="card-body p-4">
+                <form method="post" enctype="multipart/form-data" id="issueForm">
+                    {% csrf_token %}
+                    
+                    {% if form.errors %}
+                    <div class="alert alert-danger">
+                        <strong>Please correct the errors below:</strong>
+                        <ul class="mb-0 mt-2">
+                            {% for field in form %}
+                                {% for error in field.errors %}
+                                    <li>{{ field.label }}: {{ error }}</li>
+                                {% endfor %}
+                            {% endfor %}
+                        </ul>
+                    </div>
+                    {% endif %}
+
+                    <div class="mb-3">
+                        <label for="id_title" class="form-label">Issue Title *</label>
+                        <input type="text" name="title" class="form-control" id="id_title" 
+                               value="{{ form.title.value|default:'' }}" required maxlength="200"
+                               placeholder="Brief description of the issue">
+                        <div class="form-text">Enter a clear, concise title for the issue.</div>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="id_category" class="form-label">Category *</label>
+                        <select name="category" class="form-select" id="id_category" required>
+                            <option value="">Select a category</option>
+                            {% for category in form.category.field.queryset %}
+                            <option value="{{ category.id }}" {% if form.category.value == category.id %}selected{% endif %}>
+                                {{ category.name }} ({{ category.department }})
+                            </option>
+                            {% endfor %}
+                        </select>
+                        <div class="form-text">Choose the category that best describes your issue.</div>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="id_description" class="form-label">Description *</label>
+                        <textarea name="description" class="form-control" id="id_description" 
+                                  rows="4" required placeholder="Please provide detailed information about the issue...">{{ form.description.value|default:'' }}</textarea>
+                        <div class="form-text">Be specific about the location, severity, and any other relevant details.</div>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="mb-3">
+                                <label for="id_photo" class="form-label">Photo (Optional)</label>
+                                <input type="file" name="photo" class="form-control" id="id_photo" 
+                                       accept="image/*">
+                                <div class="form-text">Upload a clear photo of the issue. Max 10MB.</div>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="mb-3">
+                                <label for="id_audio_note" class="form-label">Audio Note (Optional)</label>
+                                <input type="file" name="audio_note" class="form-control" id="id_audio_note" 
+                                       accept="audio/*">
+                                <div class="form-text">Record or upload an audio description.</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Location Fields -->
+                    <div class="card mb-4">
+                        <div class="card-header bg-light">
+                            <h6 class="mb-0"><i class="fas fa-map-marker-alt"></i> Location Information</h6>
+                        </div>
+                        <div class="card-body">
+                            <div class="mb-3">
+                                <label for="id_address" class="form-label">Address</label>
+                                <input type="text" name="address" class="form-control" id="id_address" 
+                                       value="{{ form.address.value|default:'' }}" 
+                                       placeholder="Street address, intersection, or landmark">
+                            </div>
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <div class="mb-3">
+                                        <label for="id_location_lat" class="form-label">Latitude</label>
+                                        <input type="number" step="any" name="location_lat" class="form-control" id="id_location_lat" 
+                                               value="{{ form.location_lat.value|default:'' }}" placeholder="e.g., 40.7128">
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="mb-3">
+                                        <label for="id_location_lng" class="form-label">Longitude</label>
+                                        <input type="number" step="any" name="location_lng" class="form-control" id="id_location_lng" 
+                                               value="{{ form.location_lng.value|default:'' }}" placeholder="e.g., -74.0060">
+                                    </div>
+                                </div>
+                            </div>
+                            <button type="button" class="btn btn-outline-primary" id="getLocation">
+                                <i class="fas fa-location-arrow"></i> Use Current Location
+                            </button>
+                            <div class="form-text">Allow location access for accurate issue mapping.</div>
+                        </div>
+                    </div>
+
+                    <div class="d-grid gap-2 d-md-flex justify-content-md-end">
+                        <a href="{% url 'issue_list' %}" class="btn btn-secondary me-md-2">Cancel</a>
+                        <button type="submit" class="btn btn-primary">
+                            <i class="fas fa-paper-plane"></i> Submit Issue Report
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    // Get current location
+    document.getElementById('getLocation').addEventListener('click', function() {
+        if (navigator.geolocation) {
+            this.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Getting Location...';
+            this.disabled = true;
+            
+            navigator.geolocation.getCurrentPosition(function(position) {
+                document.getElementById('id_location_lat').value = position.coords.latitude.toFixed(6);
+                document.getElementById('id_location_lng').value = position.coords.longitude.toFixed(6);
+                
+                // Reverse geocode to get address
+                fetch(`https://nominatim.openstreetmap.org/reverse?format=json&lat=${position.coords.latitude}&lon=${position.coords.longitude}`)
+                    .then(response => response.json())
+                    .then(data => {
+                        if (data.display_name) {
+                            document.getElementById('id_address').value = data.display_name;
+                        }
+                    })
+                    .catch(error => {
+                        console.error('Error getting address:', error);
+                    })
+                    .finally(() => {
+                        document.getElementById('getLocation').innerHTML = '<i class="fas fa-location-arrow"></i> Use Current Location';
+                        document.getElementById('getLocation').disabled = false;
+                    });
+                    
+                alert('Location captured successfully!');
+            }, function(error) {
+                alert('Unable to get your location. Please enter it manually.');
+                document.getElementById('getLocation').innerHTML = '<i class="fas fa-location-arrow"></i> Use Current Location';
+                document.getElementById('getLocation').disabled = false;
+            });
+        } else {
+            alert('Geolocation is not supported by your browser.');
+        }
+    });
+
+    // Form validation
+    document.getElementById('issueForm').addEventListener('submit', function(e) {
+        const title = document.getElementById('id_title').value.trim();
+        const category = document.getElementById('id_category').value;
+        const description = document.getElementById('id_description').value.trim();
+        
+        if (!title || !category || !description) {
+            e.preventDefault();
+            alert('Please fill in all required fields (title, category, and description).');
+        }
+    });
+});
+</script>
+{% endblock %}
